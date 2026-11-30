@@ -22,6 +22,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 - **Footprint name = package name only** (`SMB`, `SOT26`, `D0008A`, `CP-32-12`, `T3255Y-8`, `IND1028`, `RES0603`); never add the MPN.
 - **Capacitor symbols copy the user's reference layout** (exact geometry in house-standard.md; the workspace symbol of `GRM31CR72A105KA01L`, CMP-00477, has it): build it with that geometry in the scratch library, then set MPN/Comment/DES/description/footprint.
 - **IC symbols: body top 300 mil above the top pin, bottom 200 mil below the bottom pin; pin names and pin numbers Arial Bold 6 (custom font id 3, name offset 50 mil, number offset 100 mil), pin names UPPERCASE** (user rule 2026-11-30, details in house-standard.md, Chip (IC) symbols).
+- **LED symbols: the two light arrows are polylines with Solid Arrow end, Line Small and Line Size Shape SMALLEST (`LineShapeSize` 0)**, never the default Small (user rule 2026-11-30, house-standard.md, LED glyph).
 - **Never bypass a tool check** (pin table, footprint vs drawing). If a check blocks you, say what differs and
   let the user decide; only the user switches checks off.
 - **Every symbol is created with its `Comment` parameter hidden** (`IsHidden` true, text = the MPN) and it is read back before upload (`obj_query` eParameter Name=Comment, property IsHidden). On sheets, hide every placed Comment too: `obj_modify` eParameter filter `Name=Comment` set `IsHidden` true, per sheet, then save (user rule 2026-11-27).
