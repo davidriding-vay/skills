@@ -67,6 +67,17 @@ manufacturer datasheet, and imports into Altium without hand fixing.
     length 300, pitch 100, x 0/1500, rotations 180/0, types io/input/output/power). It is not a generic generator and
     its layout is not the final STM32 symbol.
 
+## Fan-out and workflows (automatic when /comp is used)
+Invoking /comp is the user's opt-in to multi-agent orchestration: use the Workflow tool and sub-agents without being asked, as below.
+- **One part:** work inline (a workflow costs more than it saves). You may start a research sub-agent for the datasheet while you read the old workspace data.
+- **Several parts (3 or more MPNs, a BOM, a project, a folder of old components):** run ONE workflow with these phases.
+  1. **Research, parallel** (up to about 12 agents at once, one per part): find and fetch the datasheet (WebSearch, then WebFetch or curl), extract pin table, package dimensions, land pattern, ratings and polarity to a JSON file under `scratch/ds*/` with page citations. No Altium calls. Cathode/pin-1 polarity must come from a datasheet the agent actually obtained; otherwise the part is `blocked`.
+  2. **Build, strictly serial** (one agent at a time, a chain of batches of about 12 parts): all Altium MCP calls, with `scripts/tools/pace.py` before each call. NEVER run Altium calls from parallel agents: that crashed Altium. New footprints are built once and reused.
+  3. **Publish and release**: the builder or the main session (only if the user has allowed `altium365_publish_library_file` and `altium365_release_component`, otherwise the main session does it), with the reserved CMP numbers.
+  4. **Verify, parallel allowed** (no Altium, API and file reads only): offline check of every saved SchLib, workspace read-back of name, comment, footprint and parameters, duplicate check.
+- Give every worker the full rules (this skill's files), the batch file, and a results file to append to; keep the main session for decisions and the final report. Workers never ask questions: they decide, record assumptions, and block a part rather than guess.
+- If the Workflow tool is not available, use the Agent tool in the same phases (research agents in parallel, build agents one after another).
+
 ## When the standard changes
 Update `reference/house-standard.md`, the project `HOUSE_STANDARD.md` and `reference/readme-textbox.txt`
 together, and say so in the log. Existing parts are not silently changed.
