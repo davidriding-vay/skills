@@ -23,6 +23,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 - **Capacitor symbols copy the user's reference layout** (exact geometry in house-standard.md; the workspace symbol of `GRM31CR72A105KA01L`, CMP-00477, has it): build it with that geometry in the scratch library, then set MPN/Comment/DES/description/footprint.
 - **IC symbols: body top 300 mil above the top pin, bottom 200 mil below the bottom pin; pin names and pin numbers Arial Bold 6 (custom font id 3, name offset 50 mil, number offset 100 mil), pin names UPPERCASE** (user rule 2026-11-30, details in house-standard.md, Chip (IC) symbols).
 - **LED symbols: the two light arrows are polylines with Solid Arrow end, Line Small and Line Size Shape SMALLEST (`LineShapeSize` 0)**, never the default Small (user rule 2026-11-30, house-standard.md, LED glyph).
+- **Pin designator Y margin must be 0 mil on every pin of every symbol** (user rule 2026-12-01). The API cannot set it: after the last save, with the SchLib closed, run `scripts/tools/set_pin_margin_y.py <file>`; see house-standard.md.
 - **Never bypass a tool check** (pin table, footprint vs drawing). If a check blocks you, say what differs and
   let the user decide; only the user switches checks off.
 - **Every symbol is created with its `Comment` parameter hidden** (`IsHidden` true, text = the MPN) and it is read back before upload (`obj_query` eParameter Name=Comment, property IsHidden). On sheets, hide every placed Comment too: `obj_modify` eParameter filter `Name=Comment` set `IsHidden` true, per sheet, then save (user rule 2026-11-27).
@@ -64,6 +65,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
     cx/cy = IPC courtyard half-sizes, bl/bw = body length and width (see `fps_res.json`). Output is a list of
     `{name, cx, cy, tracks[{x1,y1,x2,y2,width,layer}], texts[{text,x,y,size,layer[,rotation]}]}` in mm, ready to paste
     into `lib_add_footprint_tracks` / `lib_add_footprint_text` (pass `units: "mm"`). It reproduces the house 0603.
+  - `set_pin_margin_y.py <file.SchLib>` - sets the pin designator vertical margin (Y of Margin X/Y) to 0 on every pin of a CLOSED SchLib (same-size patch of the PinVerticalMarginData stream).
   - `symp.py [out.json]` - EXAMPLE ONLY: pin-item list for one 48-pin STM32 (shape of `lib_add_pins` items: mil,
     length 300, pitch 100, x 0/1500, rotations 180/0, types io/input/output/power). It is not a generic generator and
     its layout is not the final STM32 symbol.
