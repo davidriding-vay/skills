@@ -17,13 +17,13 @@ The old README listed light blue as `#663350`, which is a dark maroon; the user 
 Grid 100 mil (2.54 mm), snap 50 mil. Arial Bold. Sizes: page titles 12-24, general 8, sheet entries 8, harness entries 8, component parameters 6, power ports 8, ref designators 8, sheet name 12 UPPERCASE, sheet filename 6 lower-case-with-hyphens. Sheet symbols and IO ports: fill light blue, border dark blue, medium. No repeating sheets.
 
 ## Pin length rule
-Chips (ICs): 300 mil. Other active devices with a simple symbol (crystals, oscillators): 200 mil (user rule 2026-12-03: "for all active devices the pin length should be 200 mil, for all 2-pin devices, i.e. all passives and all diodes, 100 mil"). 2-pin devices (R, C, L, diodes, LEDs), transistors and connectors: 100 mil. OPEN: the user's wording says all active devices; ICs stay 300 mil and BJT/MOSFET stay as drawn until the user says otherwise.
+ALL PINS ARE 200 MIL LONG, regardless of component type and function (user rule 2026-12-03: "to keep it simple, all pins will be 200 mil"). This supersedes every older length in this file (chip 300, passives/diodes/connectors 100, BJT/MOSFET C/E/S/D 80); those numbers below describe the older geometry. How to apply to a new symbol: keep the glyph and the pin BODY ENDS where the type's geometry puts them and let the hotspot (wire end) move outward by the extra length, so the hotspot stays on the 100 mil grid. 2-pin R/C/L/diode style: body ends x=100 and x=300 as before, pin 1 hotspot x=-100, pin 2 hotspot x=500 (the pin 100 mil to 200 mil change moves the hotspots, not the glyph). ICs: body edge x=0 / x=width, hotspots at -200 / width+200; pin pitch stays 100. BJT/MOSFET: choose the roots so both ends are on the 100 mil grid with 200 mil pins and show the user before release. Existing released parts are not changed silently; a part is re-released when it is next touched or the user asks.
 
 ## Chip (IC) symbols
 - LibRef name = the MPN. Ref designator single `?`: `U?`, `J?`, `R?`, `C?`, `L?`, `D?`.
 - Body 1500 mil wide, fill 15983311, border 6438964, line width 1 (Small; 0 is Smallest, do not use 0).
 - PIN GRID (user rule 2026-11-26): the HOTSPOT of every pin, i.e. its wire end (ConnectionX/Y, the electrical end a wire touches), sits on the 100 mil grid. The pin root (Location, body end) and the length do not have to: 80 mil pins with roots at +-120 are right for BJT/MOSFET leads inside the circle. Check with `obj_query` ePin `Location.X,Location.Y,ConnectionX,ConnectionY,PinLength`; do not move roots onto the grid if that pushes the hotspot off it (SUP53P06-20 rev 3 did: roots +-100, length 80, hotspots +-180; rev 4 is correct, hotspots +-200).
-- Pins 300 mil (chips only), dark blue, pitch 100 mil, pin designator offset (120, 0) mil, pin name offset (50, 0) mil, (superseded by the pin text rule below).
+- Pins 200 mil (was 300 mil for chips), dark blue, pitch 100 mil, pin designator offset (120, 0) mil, pin name offset (50, 0) mil, (superseded by the pin text rule below).
 - BODY HEIGHT (user rule 2026-11-30, reference NCV1117ST33T3G rev edited by the user): the body rectangle's TOP edge is 300 mil above the top-most pin's hotspot row and its BOTTOM edge is 200 mil below the bottom-most pin (pins at y 0 and -200 give a body from y +300 to -400). Width 1500, left edge x=0. Applies to every part of a multi-part symbol.
 - PIN TEXT (user rule 2026-11-30, read back from the user's corrected NCV1117ST33T3G): pin names AND pin designators are custom-styled on every pin: `Name_FontMode` 1, `Name_CustomFontID` 3 (Arial Bold 6, NOT the library default serif and not Arial 8), `Name_PositionMode` 1 with `Name_CustomPosition_Margin` "500000" (50 mil), `Name_CustomPosition_RotationAnchor` 0, `RotationRelative` 0; `Designator_FontMode` 1, `Designator_CustomFontID` 3, `Designator_PositionMode` 1, `Designator_CustomPosition_Margin` "1000000" (100 mil), anchor 0, relative 0. Set with `obj_modify` ePin per part (filter `OwnerPartId=n`, the scope covers one part at a time), pass margins as strings, read back. Pin colour 6438964. The user's file also carries `Name_CustomColor`/`Designator_CustomColor` 6502151 (#073763, no visible effect unless a colour mode is on): copy it unchanged.
 - ALL TEXT UPPERCASE (user rule 2026-11-30): pin NAMES are written in UPPER CASE (INPUT, OUTPUT, ADJUST/GROUND, TAB, VDD, ...), as are DES and any text drawn in the symbol; the MPN keeps the manufacturer's spelling.
@@ -33,7 +33,7 @@ Chips (ICs): 300 mil. Other active devices with a simple symbol (crystals, oscil
 - Left pin: Location x=0, rotation 180. Right pin: Location x=body width, rotation 0. Pin Location is where the pin meets the body.
 - Designator: Arial Bold 8 (font id 4), `#344062`, near the body top-left. MPN and DES parameters below the body.
 
-## All other symbols (R, C, L, diodes, transistors, connectors, ...) - 100 mil pins, NOT the chip rules
+## All other symbols (R, C, L, diodes, transistors, connectors, ...) - 200 mil pins (older text below says 100 mil), NOT the chip rules
 Geometry below is the existing R / C style; diodes, transistors and connectors follow the same 100 mil pin length and dark-blue style. Their glyph sizes are not yet written down.
 - Pins 100 mil long, connection points x=0 and x=400, pin 1 left, pin 2 right. Pins, leads and body border `#344062`, line width 1.
 - Designators on R and C: Arial Bold 8 (font id 4), `#344062`.
@@ -77,7 +77,7 @@ Drawing rules (every generated footprint):
 - Assembly (M35): outline as generated by the tool, 0.1 mm.
 - 3D body (M13): STEP model; M9, M15, M25 left empty.
 - 2-pin chip passive rule that reproduces the 0603 reference (cx, cy = courtyard half-extents, 0603: 1.45, 0.75; px = pad centre x): overlay centre-line = pad bounding box + 0.15 mm in x and y; designator at (-(cx+0.75), -(cy+1.15)) = (-2.2, -1.9) for the 0603; horizontal dimension line at y = cy+0.85; vertical dimension line at x = -(cx+0.75); dimensions follow the M19 body (see Dimensions (M5)). Implemented in `scripts/tools/fp_house.py`. For ICs use the tool's overlay (0.2 mm corner marks, as on LQFP48) unless the user says otherwise; the 0.15 mm box rule has only been applied to chip passives.
-- Vocabulary: "IC" means a chip symbol with 300 mil pins; "2-pin chip passive" means R, C, L in 0201-1206. The word "chip" alone is avoided here.
+- Vocabulary: "IC" means a chip symbol (multi-pin, body box); "2-pin chip passive" means R, C, L in 0201-1206. The word "chip" alone is avoided here.
 
 ## Naming
 - 2-pin chip passives 0201, 0402, 0603, 0805, 1206: `<TYPE><SIZE>`: `RES0603`, `CAP0402`, `IND0805`. 2512 is still an open question (not a standard MLCC or chip inductor size; the project standard lists it, the README text does not).
@@ -120,7 +120,7 @@ Drawing rules (every generated footprint):
 | LQFP48 pad centres | +/-4.25 | +/-167.32 |
 | LQFP48 pitch | 0.5 | 19.69 |
 
-Schematic (already mils, no conversion): chip pin length 300, other pin length 100, pin pitch 100, chip body width 1500, pin designator offset 120, pin name offset 50, passive geometry as in "All other symbols" (R body x 130..270, y -25..25; C: see Capacitor above, pins at x=100 and 200 body ends; R pins at x=0 and 400), grid 100, snap 50.
+Schematic (already mils, no conversion): all pin lengths 200 (older: chip 300, other 100), pin pitch 100, chip body width 1500, pin designator offset 120, pin name offset 50, passive geometry as in "All other symbols" (R body x 130..270, y -25..25; C: see Capacitor above, pins at x=100 and 200 body ends; R pins at x=0 and 400), grid 100, snap 50.
 
 Widths in ASCII files: schematic line width is the Small index `Width 5` (an Altium size code, not mils of drawing width). Footprint line widths are real mils: 7.874 (overlay) and 3.937 (mechanical).
 

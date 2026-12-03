@@ -1,6 +1,6 @@
 ---
 name: comp
-description: Create, regenerate or fix a component for the Rearguard house libraries - a schematic symbol (SchLib) and a PCB footprint (PcbLib) built to the house standard (colours, 100/300 mil pins, parameters, mechanical layers M5-M38, overlay and line widths, IPC-7351 lands, naming), live through the eda-agent MCP tools (the only method; Import.pas is retired). Use when the user gives an MPN or datasheet and asks for a symbol, footprint or "component", asks to check or restyle an existing library part against the house standard, or asks about the project-template README text. Read reference/house-standard.md first; reference/mcp-workflow.md for the workflow.
+description: Create, regenerate or fix a component for the Rearguard house libraries - a schematic symbol (SchLib) and a PCB footprint (PcbLib) built to the house standard (colours, 200 mil pins, parameters, mechanical layers M5-M38, overlay and line widths, IPC-7351 lands, naming), live through the eda-agent MCP tools (the only method; Import.pas is retired). Use when the user gives an MPN or datasheet and asks for a symbol, footprint or "component", asks to check or restyle an existing library part against the house standard, or asks about the project-template README text. Read reference/house-standard.md first; reference/mcp-workflow.md for the workflow.
 user-invocable: true
 ---
 
@@ -15,7 +15,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
   Library Comment/Description/Value, distributor pages and memory are only hints to find the datasheet.
 - **House standard is the spec.** `reference/house-standard.md`. Where an older note disagrees (1 mm grid,
   5 mm pins, 3 mm pitch, `#073763`, light-grey resistor fill) the house standard wins.
-- **Chips (ICs) 300 mil pins; other active devices with a simple symbol (crystals, oscillators) 200 mil; every 2-pin device (R, C, L, diodes, LEDs) and connectors/transistors 100 mil** (user rule 2026-12-03: all active devices 200 mil, all 2-pin passives and diodes 100 mil; see house-standard.md, Crystal symbols).
+- **ALL PINS ARE 200 MIL LONG, on every symbol type (ICs, passives, diodes, LEDs, transistors, connectors, crystals)** (user rule 2026-12-03, supersedes the older 300/100/80 mil rules; see house-standard.md, Pin length rule). The hotspot stays on the 100 mil grid.
 - **Pin names of unused-function pins stay as numbers** (crystal pins 2 and 4 are NOT named GND: the engineer may wire them differently).
 - **Every MOSFET symbol, N- or P-channel, draws the body diode** between drain and source (user rule 2026-11-26; reference ZXMP3A13F rev 4 / CMP-00475-4, see house-standard.md). JFETs have none.
 - **Every pin's hotspot (wire end, ConnectionX/Y) on the 100 mil grid** (user rule 2026-11-26); the body end may be off grid (BJT/MOSFET C/E/S/D: 80 mil pins, roots +-120, hotspots +-200). Verify ConnectionX/Y with obj_query ePin, not Location.
@@ -44,7 +44,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 1. Identify the part: MPN exact (orderable), package, datasheet URL/PDF. Ask if the MPN is ambiguous.
 2. Download and read the datasheet. Record: pin table (per package column), package dims `[min, nom, max]`,
    land-pattern page or "none".
-3. Decide the symbol type: IC (300 mil pins, 1500 mil body, `#CFE5F3`) or other (100 mil pins, existing glyph style).
+3. Decide the symbol type: IC (200 mil pins, 1500 mil body, `#CFE5F3`) or other (200 mil pins, existing glyph style).
    Group IC pins by function, Part A signals / Part B power.
 4. Build the footprint, apply the house layer rules, check and render it (`scripts/tools/fp_house.py` for 2-pin chip passives).
 5. Build the symbol, set `MPN` and uppercase `DES`, the component Comment (`obj_modify` eSchComponent `Comment.Text`) = the MPN, kept hidden (it fills the symbol's Name field in Altium 365 and cannot be changed after upload), description; link the footprint.
@@ -68,7 +68,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
     into `lib_add_footprint_tracks` / `lib_add_footprint_text` (pass `units: "mm"`). It reproduces the house 0603.
   - `set_pin_margin_y.py <file.SchLib>` - sets the pin designator vertical margin (Y of Margin X/Y) to 0 on every pin of a CLOSED SchLib (same-size patch of the PinVerticalMarginData stream).
   - `symp.py [out.json]` - EXAMPLE ONLY: pin-item list for one 48-pin STM32 (shape of `lib_add_pins` items: mil,
-    length 300, pitch 100, x 0/1500, rotations 180/0, types io/input/output/power). It is not a generic generator and
+    length 200, pitch 100, x 0/1500, rotations 180/0, types io/input/output/power). It is not a generic generator and
     its layout is not the final STM32 symbol.
 
 ## Fan-out and workflows (automatic when /comp is used)

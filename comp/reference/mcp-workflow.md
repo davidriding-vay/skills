@@ -57,7 +57,7 @@ once with `lib_set_mech_layers` (names, kinds, pairs; see the layer table in the
 
 ## Symbol recipe
 - ICs: `lib_create_symbol` (parts), `lib_add_symbol_rectangle` (body BEFORE pins; fill 15983311,
-  border 6438964, `line_width 1`), `lib_add_pins` (left x=0 rotation 180, right x=width rotation 0, length 300,
+  border 6438964, `line_width 1`), `lib_add_pins` (left x=0 rotation 180, right x=width rotation 0, length 200,
   type `io`/`input`/`output`/`power`, `owner_part_id`). `lib_add_pins` is refused unless the pin table check
   passes against the datasheet page (it cannot parse some tables such as ST's multi-line Table 5); only the user
   can switch that check off. Alternative the user may approve: `lib_copy_component` from a symbol already in
