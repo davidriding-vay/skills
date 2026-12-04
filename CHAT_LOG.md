@@ -62,3 +62,4 @@ Create a Nexar account, create an app with the authorization-code grant, redirec
 - 2026-12-03: ALL pins are 200 mil on every symbol type (user), supersedes 300/100/80 mil; hotspots stay on the 100 mil grid. Skill, README text, zip updated; existing parts not changed.
 - 2026-12-04: 3-pin dual diode symbol spec from the user's BAT54S edit: junction (400,0) and pin 3 hotspot (400,-300) on the 100 mil grid, pin 3 straight down; replaces the BAV99 off-grid junction.
 - 2026-12-04: BAT54S screenshot confirms pin designator margin 25/0 mil and 90 degree orientation on pin 3 for 3-pin dual diodes.
+- 2026-12-04: Pin length rule changed again by the user: 2-pin and 3-pin devices 100 mil, 4+ pins 200 mil (supersedes all-200 of 2026-12-03).
