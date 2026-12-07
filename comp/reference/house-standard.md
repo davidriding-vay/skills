@@ -16,6 +16,9 @@ The old README listed light blue as `#663350`, which is a dark maroon; the user 
 ## Schematic sheet
 Grid 100 mil (2.54 mm), snap 50 mil. Arial Bold. Sizes: page titles 12-24, general 8, sheet entries 8, harness entries 8, component parameters 6, power ports 8, ref designators 8, sheet name 12 UPPERCASE, sheet filename 6 lower-case-with-hyphens. Sheet symbols and IO ports: fill light blue, border dark blue, medium. No repeating sheets.
 
+## Pins only on the left and right edges
+User rule 2026-12-07: never put pins on the top or bottom edge of a schematic symbol (messy wire connections). All pins on the left or right edge, hotspots on the 100 mil grid. Ground/power pins that a datasheet drawing shows at the bottom go on the right below the signal pins, after a one-row gap; the body bottom stays 200 mil below the lowest pin. Reference: MAX20049ATEH-VY+-S4 (CMP-01343), user's before/after picture.
+
 ## Pin length rule
 PIN LENGTH BY PIN COUNT (user rule 2026-12-04: "make all 2 pin and 3 pin devices 100 mil pin length. simple."; supersedes the all-200 rule of 2026-12-03 and the older chip 300 / BJT-MOSFET 80 mil lengths): every device with 2 or 3 pins (R, C, L, diodes, LEDs, 3-pin dual diodes, BJT, MOSFET, 3-pin regulators in a simple symbol ...) has 100 mil pins; every device with 4 or more pins (ICs, 4-pin crystals, switches, connectors) has 200 mil pins. The hotspot stays on the 100 mil grid. The older geometry below (R/C body ends x=100/300, hotspots x=0/400; diodes; 3-pin dual diodes; crystal with 200 mil pins) is correct for its pin count. A 3-pin IC (e.g. an SOT-23 LDO drawn as a chip) follows its pin count: 100 mil. BJT/MOSFET keep their drawn geometry (80 mil C/E/S/D pins, hotspots +-200) until the user says otherwise. Existing released parts are not changed silently.
 

@@ -69,3 +69,4 @@ Create a Nexar account, create an app with the authorization-code grant, redirec
 - 2026-12-07: default passives: KEMET MLCC 0603 X7R 10% (6.3 V min, aim 25-50 V); YAGEO RC resistor 0603 1% 0.1 W 100 ppm (user wrote KEMET for resistors: to confirm).
 - 2026-12-07: YAGEO confirmed for SMD chip resistors.
 - 2026-12-07: mcp-workflow: open the house PcbLib before lib_link_footprint (a failed link then lib_check_schlib crashed Altium).
+- 2026-12-07: schematic symbols: pins only on the left and right edges, never top or bottom (power/ground go on the right below the signals). Reference MAX20049ATEH-VY+-S4 / CMP-01343.
