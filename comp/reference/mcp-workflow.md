@@ -124,3 +124,5 @@ Altium is unstable under load, so drive it slowly and one user at a time:
 - Research (datasheets, dimensions, pin tables as JSON specs) may fan out to many agents; every Altium call stays serial (see "Never fan out Altium work").
 
 Sub-agents cannot publish or release to Altium 365: the Claude Code permission classifier refuses `altium365_publish_library_file` / `altium365_release_component` confirm=true from workers. Workers build and verify the SchLib/PcbLib files and write a results line per part (schlib path, DES, description, folder, footprint id, assigned CMP); the MAIN SESSION publishes and releases (user decision 2026-11-27), then reads every component back from the workspace.
+
+- 2026-12-07: `lib_link_footprint` needs the PcbLib that holds the footprint to be OPEN (e.g. `C:\Users\Public\Documents\Altium\vay-telematic-box-chip-down\Libraries\Vay_Telematic_Box_Chip_down.PcbLib` for RES/CAP/IND house footprints): open it with `app_set_active_document` first, then re-focus the SchLib. A failed link followed by `lib_check_schlib` crashed Altium once (access violation in ADVPCB.DLL, Altium exited, unsaved edits lost): save the SchLib before the link.
