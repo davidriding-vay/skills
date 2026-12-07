@@ -42,6 +42,7 @@ Geometry below is the existing R / C style; diodes, transistors and connectors f
 - Inductor: same pin geometry; keep the existing library glyph.
 
 ## Parameters
+- Resistor and 0 ohm jumper DES: the rating is the POWER in mW at 70 C from the datasheet (e.g. `RES-0R-JUMPER-100MW-0603`), never the current (user correction 2026-12-07; the rated/max current of a jumper goes in the description only).
 - Only `DES` and `MPN` are visible. A hidden `Comment` mirrors the MPN. No other parameters (the project standard says "no other parameters"; the old library carried `Available Preview Images` and a hash). `Designator` and `Description` are component fields, not parameters.
 - Arial Bold 6 (font id 3), `#344062`, no auto-arrange.
 - `DES` is ALL UPPERCASE including units, no spaces, hyphen-separated: `IC-DUAL-OPAMP-LOW-POWER-130MHZ-75MA-RAIL-TO-RAIL-SOIC8`, `RES-24R-1%-100MW-100PPM-0603`, `CAP-0.1UF-50V-10%-X7R-0603`, `IC-MCU-32B-CORTEX-M3-64KB-FLASH-20KB-RAM-48-LQFP`.
@@ -169,5 +170,6 @@ Three-pin dual diodes, ALL types with 3 pins (user rule 2026-12-04, reference BA
 When a passive is needed and no MPN is given, pick from these and build/release it in the house style (0603 footprints RES0603 / CAP0603):
 - Capacitors: MLCC, 0 to 10 uF, tolerance 1-10 %, 10-50 V, X7R, 0603. (X7R is not made for small values: below about 100 pF use C0G/NP0; above 10 uF in 0603 only X5R exists; flag such exceptions in the description and the log.)
 - Resistors: 0 to 1 GOhm, 1 %, 0.1 W to 0.5 W, 100 ppm/degC, 0603.
+- MANUFACTURER PREFERENCE (user rule 2026-12-07): when no MPN is given, or an equivalent is being chosen, prefer KEMET (YAGEO KEMET) for SMD MLCC chip capacitors (C-Series, e.g. C0603C103J5RACTU) and YAGEO for SMD chip resistors (RC series, e.g. RC0603FR-0780K6L; 0 ohm jumper RC0603JR-070RL). Another manufacturer only when the user names one, the part is not made by them, or the value/rating is not available; say so in the log.
 - Only components built in the house style count as "exists" when checking the workspace: parts released by this skill (CMP-00475 and later, DES parameter in house format, house symbol and footprint). Older colleague parts (CMP-001-..., CMP-009-..., CAP-/RES-/IND-00xxx) are not house style even when the footprint is 0603.
 - The old colleague components are to be deleted one day and completely re-modelled by Claude: when a part is needed always create a new house-style component, never reuse an old one (user, 2026-11-27).

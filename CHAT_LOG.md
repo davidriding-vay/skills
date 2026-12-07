@@ -65,3 +65,4 @@ Create a Nexar account, create an app with the authorization-code grant, redirec
 - 2026-12-04: Pin length rule changed again by the user: 2-pin and 3-pin devices 100 mil, 4+ pins 200 mil (supersedes all-200 of 2026-12-03).
 - 2026-12-04: Polarised capacitors (tantalum, supercaps, electrolytics): symbol EEE-1EA220SP / TP3E477M6R3C0100AS (pin 1 = +), footprint pad 1 = + with two yellow TopOverlay bars on the + side, confirmed by the user.
 - 2026-12-04: upload folder id check: CMP-01320/01321 landed in Resistors by mistake (reused id); always derive componentParentFolderId from the part's folder path.
+- 2026-12-07: manufacturer preference: KEMET for SMD MLCC chip capacitors, YAGEO for SMD chip resistors (when no MPN is given). Also: resistor/jumper DES shows power in mW, never current.

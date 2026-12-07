@@ -17,6 +17,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
   5 mm pins, 3 mm pitch, `#073763`, light-grey resistor fill) the house standard wins.
 - **PIN LENGTH: 100 mil for every 2-pin and 3-pin device (R, C, L, diodes, LEDs, dual diodes, transistors, ...); 200 mil for everything with 4 or more pins (ICs, crystals, connectors, switches)** (user rule 2026-12-04, supersedes the all-200 rule of 2026-12-03; see house-standard.md, Pin length rule). The hotspot stays on the 100 mil grid.
 - **Polarised capacitors (tantalum, supercaps, electrolytics): pin 1 = +, the EEE-1EA220SP / TP3E477M6R3C0100AS symbol, pad 1 = +, two yellow TopOverlay bars on the pad 1 side mark the + side** (user rule 2026-12-04, house-standard.md, Polarised capacitors).
+- **Manufacturer preference: KEMET for SMD MLCC chip capacitors, YAGEO for SMD chip resistors** when no MPN is given or an equivalent is chosen (user rule 2026-12-07, house-standard.md, Default passive selection).
 - **Pin names of unused-function pins stay as numbers** (crystal pins 2 and 4 are NOT named GND: the engineer may wire them differently).
 - **Every MOSFET symbol, N- or P-channel, draws the body diode** between drain and source (user rule 2026-11-26; reference ZXMP3A13F rev 4 / CMP-00475-4, see house-standard.md). JFETs have none.
 - **Every pin's hotspot (wire end, ConnectionX/Y) on the 100 mil grid** (user rule 2026-11-26); the body end may be off grid (BJT/MOSFET C/E/S/D: 80 mil pins, roots +-120, hotspots +-200). Verify ConnectionX/Y with obj_query ePin, not Location.
