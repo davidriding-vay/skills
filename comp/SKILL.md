@@ -15,12 +15,12 @@ manufacturer datasheet, and imports into Altium without hand fixing.
   Library Comment/Description/Value, distributor pages and memory are only hints to find the datasheet.
 - **House standard is the spec.** `reference/house-standard.md`. Where an older note disagrees (1 mm grid,
   5 mm pins, 3 mm pitch, `#073763`, light-grey resistor fill) the house standard wins.
-- **PIN LENGTH: 100 mil for every 2-pin and 3-pin device (R, C, L, diodes, LEDs, dual diodes, transistors, ...); 200 mil for everything with 4 or more pins (ICs, crystals, connectors, switches)** (user rule 2026-12-04, supersedes the all-200 rule of 2026-12-03; see house-standard.md, Pin length rule). The hotspot stays on the 100 mil grid.
+- **PIN LENGTH: 100 mil for every 2-pin device (R, C, L, 2-pin diodes, LEDs, ...); 200 mil for everything with 3 or more pins (3-pin ICs and regulators, transistors, dual diodes, 4-pin crystals, connectors, switches, ...)** (user rule 2026-12-08, supersedes the 2026-12-04 rule that gave 3-pin parts 100 mil; see house-standard.md, Pin length rule). The hotspot stays on the 100 mil grid.
 - **Polarised capacitors (tantalum, supercaps, electrolytics): pin 1 = +, the EEE-1EA220SP / TP3E477M6R3C0100AS symbol, pad 1 = +, two yellow TopOverlay bars on the pad 1 side mark the + side** (user rule 2026-12-04, house-standard.md, Polarised capacitors).
 - **Default passives when no MPN is given: KEMET SMD MLCC 0603 X7R 10 % (6.3 V minimum, aim for 25-50 V); YAGEO RC SMD chip resistor 0603 1 % 0.1 W 100 ppm/degC** (user rules 2026-12-07, YAGEO for resistors confirmed; house-standard.md, Default passive selection).
 - **Pin names of unused-function pins stay as numbers** (crystal pins 2 and 4 are NOT named GND: the engineer may wire them differently).
 - **Every MOSFET symbol, N- or P-channel, draws the body diode** between drain and source (user rule 2026-11-26; reference ZXMP3A13F rev 4 / CMP-00475-4, see house-standard.md). JFETs have none.
-- **Every pin's hotspot (wire end, ConnectionX/Y) on the 100 mil grid** (user rule 2026-11-26); the body end may be off grid (BJT/MOSFET C/E/S/D: 80 mil pins, roots +-120, hotspots +-200). Verify ConnectionX/Y with obj_query ePin, not Location.
+- **Every pin's hotspot (wire end, ConnectionX/Y) on the 100 mil grid** (user rule 2026-11-26); the body end may be off grid (the older BJT/MOSFET glyph, C/E/S/D 80 mil pins with roots +-120 and hotspots +-200, predates the 2026-12-08 rule and is redrawn with 200 mil pins: see house-standard.md, Pin length rule). Verify ConnectionX/Y with obj_query ePin, not Location.
 - **The Altium 365 workspace is the source of truth** (user decision 2026-11-26): existing symbols, footprints and components are read from the workspace (`altium365_run_query`, `sch_place_vault_components`), and the finished part goes back to the workspace (step 8). The project template has no `libs/` library files any more; do not create or write project libraries. Build each part in a FRESH scratch pair of libraries in `scratch/` (`app_create_document`, e.g. `work.SchLib` / `work.PcbLib`), and delete them once the part is uploaded and the user has accepted it.
 - **Footprint name = package name only** (`SMB`, `SOT26`, `D0008A`, `CP-32-12`, `T3255Y-8`, `IND1028`, `RES0603`); never add the MPN.
 - **Capacitor symbols copy the user's reference layout** (exact geometry in house-standard.md; the workspace symbol of `GRM31CR72A105KA01L`, CMP-00477, has it): build it with that geometry in the scratch library, then set MPN/Comment/DES/description/footprint.
@@ -46,7 +46,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 1. Identify the part: MPN exact (orderable), package, datasheet URL/PDF. Ask if the MPN is ambiguous.
 2. Download and read the datasheet. Record: pin table (per package column), package dims `[min, nom, max]`,
    land-pattern page or "none".
-3. Decide the symbol type: IC (200 mil pins, 1500 mil body, `#CFE5F3`) or other (100 mil pins for 2-3 pin parts, 200 mil for 4+ pins, existing glyph style).
+3. Decide the symbol type: IC (200 mil pins, 1500 mil body, `#CFE5F3`) or other (100 mil pins for 2-pin parts, 200 mil for 3+ pins, existing glyph style).
    Group IC pins by function, Part A signals / Part B power.
 4. Build the footprint, apply the house layer rules, check and render it (`scripts/tools/fp_house.py` for 2-pin chip passives).
 5. Build the symbol, set `MPN` and uppercase `DES`, the component Comment (`obj_modify` eSchComponent `Comment.Text`) = the MPN, kept hidden (it fills the symbol's Name field in Altium 365 and cannot be changed after upload), description; link the footprint.
