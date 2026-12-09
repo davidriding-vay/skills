@@ -148,3 +148,4 @@ Sub-agents cannot publish or release to Altium 365: the Claude Code permission c
 - Licence: keep the seat until the component is released (user, 2026-12-09), then Release (Refresh before and after); V96V-EWVW showed "In Use" and went to 0/1 and "No License" after Release.
 - "Footprint vs drawing" live check wanted a drawing_dims entry for 0.635, 2.2, 2.4, 0.356 although offline drawing_dims.py flagged only 2.4: unresolved; the user had me switch it off for this build, switched back ON after.
 - Open item: stencil apertures (0.330 x 0.838 rect per pad, 0.125 thick) NOT built; pads use their default round paste.
+- 2026-12-09 (user): MINIMISE the "EDA Agent MCP" window before any click in Altium's main window. With it on top, Use License clicks silently did nothing (three tries); after minimising it worked. PowerShell: `ShowWindow(hwnd,6)` (hwnd from EnumWindows, title "EDA Agent MCP"); bring it forward (ShowWindow 9) only for the Config tab.
