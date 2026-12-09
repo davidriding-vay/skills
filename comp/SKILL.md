@@ -31,6 +31,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
   let the user decide; only the user switches checks off.
 - **Every symbol is created with its `Comment` parameter hidden** (`IsHidden` true, text = the MPN) and it is read back before upload (`obj_query` eParameter Name=Comment, property IsHidden). On sheets, hide every placed Comment too: `obj_modify` eParameter filter `Name=Comment` set `IsHidden` true, per sheet, then save (user rule 2026-11-27).
 - **Drive Altium slowly and alone**: one worker at a time, `scripts/tools/pace.py` between calls, restart Altium only after a real crash, press crash dialogs and carry on (see `reference/mcp-workflow.md`, throttling and crash policy).
+- **Altium in Viewer mode** (title ends "- Viewer", `app_create_document` fails with "OpenNewDocument returned Nil"): take Professional licence 3L72-JNUM from the License Management tab, and release it again as the LAST step after the component is released and read back (user rule 2026-12-09). Take no other licence. Procedure: `reference/mcp-workflow.md`, Altium licence.
 - **Verify by reading back.** Colours, positions and font ids written with `obj_modify` must be queried back.
 - **Be honest about unverified items** (values taken from a part-number code, assumed 3D standoff, etc.).
 
@@ -75,7 +76,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 
 ## Fan-out and workflows (automatic when /comp is used)
 Invoking /comp is the user's opt-in to multi-agent orchestration: use the Workflow tool and sub-agents without being asked, as below.
-- **One part:** work inline (a workflow costs more than it saves). You may start a research sub-agent for the datasheet while you read the old workspace data.
+- **Every run, even for one part (user rule 2026-12-09, "please always do this when possible"):** fan out read-only research sub-agents in parallel (the datasheet via the manufacturer site, the datasheet via mirrors and distributors, a reader of house-standard.md and of the sibling part's build). They never call Altium (Altium is single-threaded: one call at a time, paced, from the main session or from one build agent) and never publish or release. Several parts: the workflow below.
 - **Several parts (3 or more MPNs, a BOM, a project, a folder of old components):** run ONE workflow with these phases.
   1. **Research, parallel** (up to about 12 agents at once, one per part): find and fetch the datasheet (WebSearch, then WebFetch or curl), extract pin table, package dimensions, land pattern, ratings and polarity to a JSON file under `scratch/ds*/` with page citations. No Altium calls. Cathode/pin-1 polarity must come from a datasheet the agent actually obtained; otherwise the part is `blocked`.
   2. **Build, strictly serial** (one agent at a time, a chain of batches of about 12 parts): all Altium MCP calls, with `scripts/tools/pace.py` before each call. NEVER run Altium calls from parallel agents: that crashed Altium. New footprints are built once and reused.
@@ -88,7 +89,8 @@ Invoking /comp is the user's opt-in to multi-agent orchestration: use the Workfl
 Update `reference/house-standard.md`, the project `HOUSE_STANDARD.md` and `reference/readme-textbox.txt`
 together, and say so in the log. Existing parts are not silently changed.
 
-## Getting blocked datasheets (curl; no sub-agents for web fetching)
+## Getting blocked datasheets (curl first; research sub-agents may try the other routes in parallel)
+0. The WebFetch tool: we-online.com `.../components/products/datasheet/<ORDERCODE>.pdf` answers curl with 403 and a bot page, but WebFetch of the same URL returned the real PDF (150060AS73220, 2026-12-09). Check the file is `%PDF` and that the order code is in the title block; read it with PyMuPDF (`python3 -W ignore`, `import pymupdf`) and render page 1 to read the land pattern yourself.
 Many vendor sites time out or 403 from WSL. Try in this order, and check `head -c4` is `%PDF`:
 1. Plain `curl -sL --http1.1 -A "<browser UA>"`; analog.com times out entirely.
 2. LCSC: fetch `https://www.lcsc.com/product-detail/<Cxxxx>.html` (find the C-number with WebSearch), grep it for `datasheet.lcsc.com/datasheet/pdf/<hash>.pdf`, then curl that with `-e https://www.lcsc.com/` (this gave MAX96717 and ADV7280).
