@@ -137,3 +137,14 @@ Sub-agents cannot publish or release to Altium 365: the Claude Code permission c
 - Verify after each action: title ("Altium Designer Professional (26.12.2)" vs "- Viewer" vs "- No License"), the row's Seats (1/1 In Use or 0/1) and the heading ("You are using N licenses" / "You are not using a license").
 - Release the seat you took as the LAST step of the run: after the component is released and read back and the scratch libraries are closed. Altium then cannot create documents until a licence is taken again.
 - After an Altium restart the bridge loop is gone: `app_recover_script` restarts it (worked 2026-12-09 with no help from the user).
+
+## Notes 2026-12-09 (APF6-100-03.5-L-04-0-A-TR -> CMP-01352, 400 pins, 4-part symbol)
+- UNITS TRAP: the session unit decides every unscaled length. `length_units to=mm` before footprint work with mm numbers, `to=mil` before symbol work. A 400-pad footprint was first built 25.4x too small (mm read as mil); the pad read-back (`lib_get_pad_geometry`, x 0.798 instead of 31.4325) showed it. Always read one pad back in the unit you expect.
+- Huge custom footprints: `lib_create_footprint_from_package` with ONE custom pad (check off), then `lib_add_footprint_pads` per row (`units mm`, pad keys designator, x, y, x_size, y_size, shape round; NPTH: plated false, hole_size, empty designator). `lib_add_pins` with `pins_on_part` keeps each pin dict short.
+- `lib_create_3d_model` terminals plate also plates NPTH holes: cut them with `cut` cylinders (cut_from the housing).
+- `lib_set_mech_layers` kind names: "Dimensions" for M5/M6, "<Kind> Top/Bottom" for the rest.
+- Set pin margin Y with `set_pin_margin_y.py` AFTER the last SchLib save and close; any later save by Altium undoes it (re-run it, then copy the file to the upload name).
+- Config window of "EDA Agent MCP" (PID of Altium, DPI-aware PowerShell: ShowWindow 9, SetForegroundWindow, capture, SetCursorPos+mouse_event click) can switch "Footprint vs drawing" / "Symbol vs pin table" On/Off; window rect from GetWindowRect (DPI-aware), button = image offset + window origin.
+- Licence: keep the seat until the component is released (user, 2026-12-09), then Release (Refresh before and after); V96V-EWVW showed "In Use" and went to 0/1 and "No License" after Release.
+- "Footprint vs drawing" live check wanted a drawing_dims entry for 0.635, 2.2, 2.4, 0.356 although offline drawing_dims.py flagged only 2.4: unresolved; the user had me switch it off for this build, switched back ON after.
+- Open item: stencil apertures (0.330 x 0.838 rect per pad, 0.125 thick) NOT built; pads use their default round paste.
