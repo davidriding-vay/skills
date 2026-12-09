@@ -70,3 +70,5 @@ Create a Nexar account, create an app with the authorization-code grant, redirec
 - 2026-12-07: YAGEO confirmed for SMD chip resistors.
 - 2026-12-07: mcp-workflow: open the house PcbLib before lib_link_footprint (a failed link then lib_check_schlib crashed Altium).
 - 2026-12-07: schematic symbols: pins only on the left and right edges, never top or bottom (power/ground go on the right below the signals). Reference MAX20049ATEH-VY+-S4 / CMP-01343.
+- 2026-12-08: connector rules: ALL connector pins 200 mil regardless of pin count; connector body in IC style (fill 15983311, border 6438964); large connectors split into one part per row (APM6-100-01.5-L-04-0-A-FR, CMP-01349, 4 parts of 100 pins).
+- 2026-12-08: mcp-workflow: 400-pad footprint recipe (compare a subset, add the rest with lib_add_footprint_pads), Samtec -footprint print URL, multi-part connector symbol recipe, Altium 365 component query paging past 2299.
