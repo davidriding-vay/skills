@@ -16,7 +16,7 @@ Ask Claude Code, for example:
 
 1. Reads the manufacturer datasheet (PDF) and cites page numbers; pin tables and package drawings are never taken from memory.
 2. Builds the footprint (pads, house mechanical layers M5-M38, courtyard, designator) and a detailed 3D STEP model with CadQuery.
-3. Builds the symbol (house colours, fonts, 100 mil pins, 300 mil on ICs, parameters `MPN` and `DES`, component Comment = MPN, which fills the Name field in Altium 365).
+3. Builds the symbol (house colours, fonts, 100 mil pins on 2-pin parts and 200 mil on parts with 3 or more pins, parameters `MPN` and `DES`, component Comment = MPN, which fills the Name field in Altium 365).
 4. Checks pins against the datasheet table, pads against the drawing, symbol against footprint.
 5. Builds in a throwaway pair of scratch libraries (`scratch/`), never in a project library. The Altium 365 workspace is the source of truth: existing parts are read from it and finished parts go back to it.
 6. Optionally uploads the part to Altium 365 through Nexar, as the next free `CMP-NNNNN` in the best-matching `Components/...` folder.
