@@ -78,7 +78,7 @@ once with `lib_set_mech_layers` (names, kinds, pairs; see the layer table in the
 ## Faults and what to do
 | Symptom | Cause / action |
 |---|---|
-| `ALTIUM_TIMEOUT`, "polling loop not running" | `app_recover_script` restarts the bridge; then retry |
+| `ALTIUM_TIMEOUT`, "polling loop not running", `app_ping` not responding | run `app_recover_script` at once, never ask (user 2026-12-11), re-ping, then retry |
 | Modal "Information ... Send and Close" (access violation in ScriptingSystem.DLL) | Altium bug; do NOT press "Send and Close" (sends a report). Close with the X / "Close"; restart Altium if it repeats; save nothing partial |
 | "Trying to Reconnect to Notification Service" toast | harmless |
 | `lib_add_pins`: "give datasheet" or "no column headed ..." | pin-table check; see above, never bypass. The user can switch it off themselves (Config tab of the "EDA Agent MCP" window, or by creating `workspace/preferences.json` with `{"checks_off": "symbol_pins"}`); the agent never writes that file. EXCEPTION (user, 2026-12-09): the agent may switch this one check off on the Config tab (UI click) when it cannot parse the table, and must switch it back on after the build |

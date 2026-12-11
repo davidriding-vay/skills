@@ -1,3 +1,5 @@
+> NOTE 2026-12-11: `scripts/import/` was deleted; references below are history only.
+
 # ASCII component file and the Import.pas importer
 
 Derived from reading `scripts/import/Import.pas` (1168 lines), `ImportForm.pas/.dfm`, `Import.PrjScr` and sample
