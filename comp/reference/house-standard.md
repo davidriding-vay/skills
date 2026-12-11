@@ -184,3 +184,9 @@ When a passive is needed and no MPN is given, pick from these and build/release 
 - MANUFACTURER PREFERENCE (user rules 2026-12-07): KEMET for SMD MLCC chip capacitors, YAGEO for SMD chip resistors. Another manufacturer only when the user names one, the part is not made by them, or the value/rating is not available; say so in the log.
 - Only components built in the house style count as "exists" when checking the workspace: parts released by this skill (CMP-00475 and later, DES parameter in house format, house symbol and footprint). Older colleague parts (CMP-001-..., CMP-009-..., CAP-/RES-/IND-00xxx) are not house style even when the footprint is 0603.
 - The old colleague components are to be deleted one day and completely re-modelled by Claude: when a part is needed always create a new house-style component, never reuse an old one (user, 2026-11-27).
+
+## Resistor series (Yageo RC, user decisions 2026-12-10)
+- Yageo RC_L 0402 (`RC0402FR-07<value>L`, 1 %, datasheet V.14 14 Nov 2025): rating is 1/16 W = 62.5 mW (NOT 0.1 W; the 0.1 W figure is the 0603), TCR +-100 ppm only above 10 ohm (1-10 ohm is +-200 ppm: leave out), so the range is 10.2 ohm to 10 Mohm. DES `RES-<code>-1%-62.5MW-100PPM-0402`.
+- Value set: 1 % parts are orderable in E24 and E96. A "all values" request means E96 plus the E24-only values (per decade 120,160,180,220,240,270,300,330,360,390,430,470,510,560,620,680,820,910): 684 values for 0402. The 0603 batch is E96-only; offer the E24-only extras.
+- Ordering code: `RC0402FR-07` + value + `L`, R/K/M is the decimal point (10R2, 100R, 1K, 4K99, 1M05, 10M). Description `Yageo RC series thick film chip resistor, <value> ohm|kohm|Mohm, 1 %, 0.0625 W, 100 ppm/degC, 0402`.
+- When existing workspace parts overlap a request, skip only the ones that are to house style (symbol `<mpn>-1`, footprint `RES0402-1`, MPN + DES parameters, Comment = MPN, type Resistors); rebuild the rest.

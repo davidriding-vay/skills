@@ -44,7 +44,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 | Situation | Route |
 |---|---|
 | One part, a fix, or a restyle of an existing symbol/footprint | MCP tools: `reference/mcp-workflow.md` |
-| A batch of parts, any size | The same MCP route, one part at a time (copy a template symbol for similar passives). Import.pas / ASCII files are NOT used (user decision 2026-11-24) |
+| A batch of parts, any size | The same MCP route, in chunks of 25 (copy a template symbol for similar passives; recipe in `reference/altium365-upload.md`, Series batches of passives). Import.pas / ASCII files are NOT used (user decision 2026-11-24) |
 | Package family supported by the footprint tool (2-pin chip, QFP, SOIC, QFN, ...) | `lib_create_footprint_from_package`, then house fixes |
 | Datasheet draws its own land pattern | custom pads + `footprint_compare_drawing` (see workflow) |
 

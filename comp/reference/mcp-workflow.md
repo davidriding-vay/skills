@@ -161,3 +161,8 @@ Sub-agents cannot publish or release to Altium 365: the Claude Code permission c
 - "Footprint vs drawing" live check wanted a drawing_dims entry for 0.635, 2.2, 2.4, 0.356 although offline drawing_dims.py flagged only 2.4: unresolved; the user had me switch it off for this build, switched back ON after.
 - Open item: stencil apertures (0.330 x 0.838 rect per pad, 0.125 thick) NOT built; pads use their default round paste.
 - 2026-12-09 (user): MINIMISE the "EDA Agent MCP" window before any click in Altium's main window. With it on top, Use License clicks silently did nothing (three tries); after minimising it worked. PowerShell: `ShowWindow(hwnd,6)` (hwnd from EnumWindows, title "EDA Agent MCP"); bring it forward (ShowWindow 9) only for the Config tab.
+
+## Licence click: lock screen and capture pitfalls (2026-12-10/11)
+- `cap.ps1`-style full-screen capture needs an output path argument; if it fails with "The handle is invalid", the Windows session is LOCKED (check `Get-Process LockApp`). Clicks then go to the lock screen, not Altium: `app_ui` refuses with "active window belongs to process <LockApp>". Never try to unlock; tell the user, leave the seat held and say so, and finish the Release when they unlock.
+- `app_screenshot` still captures the Altium window while the screen is locked, but a locked session cannot be clicked. The Altium window can sit at (-11,-11) with picture size 2582x1550: screen point = picture point - 11. Always verify with a fresh screenshot after the click.
+- Builder sub-agents may leave documents open (the template SchLib was open in Altium after the batch): close them with `app_close_document` before the licence step so License Management is the active tab.
