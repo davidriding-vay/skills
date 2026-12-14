@@ -163,3 +163,9 @@ Resistors BE30497E-DB9B-4372-9BD8-D8B836B18EBD; Capacitors 24C51BB7-57FA-4BFA-94
 - Varistors: folder Components/Resistors, type Resistors, 2 pins, designator RV?. The glyph (resistor body plus diagonal) was released without user review: show it first next time.
 - `set_pin_margin_y.py` reports 0 patched pins for tool-created SchLibs (no PinVerticalMarginData stream): margin stays unverified, say so.
 - Custom radial footprints need `footprint_drawing` off (config in code, restore afterwards, say so).
+
+## Wave-2 lessons (2026-12-14)
+- `altium365_publish_library_file` and `altium365_release_component` accept parallel calls in one message (20-30 at a time worked); they are not Altium-bound, so they can run while Altium builds.
+- Colleagues release CMP numbers concurrently: check the first free number right before releasing (`desLibrary{components(where:{name:{eq:"CMP-NNNNN-1"}})}`), and when a release answers `AddALU_ItemsDuplicate`, give that part the next free number at the end of the batch; never renumber released parts.
+- A builder blocked by "Footprint vs drawing" on hole-only datasheet land patterns: rerun as a retry workflow with `footprint_drawing` in `checks_off`, restore to "" and read it back.
+- Parts that differ only by package variant can share one DES (accepted, 9 pairs in WPME-FISM).
