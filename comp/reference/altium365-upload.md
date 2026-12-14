@@ -155,3 +155,11 @@ Resistors BE30497E-DB9B-4372-9BD8-D8B836B18EBD; Capacitors 24C51BB7-57FA-4BFA-94
 - Per-part upload pair, fast route: `app_create_document` SCHLIB (add_to_project false) x N, one `lib_copy_component items[...]` with source_library/dest_library, one `lib_delete_component items[Component_1 ...]`, `app_save_all`, then one `lib_save_footprint_library items[...]`. Publish all six, release, read back through `componentType{name} folder{path} details{symbols{name} footprints{name}}`.
 - Parts whose footprint has unnumbered mechanical tab pads (M1/M2) cannot be linked while "Symbol pins vs pads" is on: switch `pins_pads` off in preferences.json `checks_off`, link, restore to "" and read back.
 - Close work libraries with `discard_changes true` before deleting scratch.
+
+## Notes from the WE-VD run (2026-12-14)
+- `altium365_publish_library_file` takes ONE file per call (no items): a 79-part family is about 140 publishes plus 79 releases. Share footprints between parts (name them with every varying dimension, e.g. `WE-VD-<size>MM-P<pitch>-S<stagger>-T<thickness>-H<height>`).
+- Map revision ids to names by querying `desLibrary(workspaceUrl:...)` with `name:{contains:"..."}` (item names carry a `-1` suffix); generate the release payloads with Python from the id tables, then release in order.
+- Check duplicate MPNs for the whole batch before publishing (aliases in one query); next CMP number must be verified free.
+- Varistors: folder Components/Resistors, type Resistors, 2 pins, designator RV?. The glyph (resistor body plus diagonal) was released without user review: show it first next time.
+- `set_pin_margin_y.py` reports 0 patched pins for tool-created SchLibs (no PinVerticalMarginData stream): margin stays unverified, say so.
+- Custom radial footprints need `footprint_drawing` off (config in code, restore afterwards, say so).
