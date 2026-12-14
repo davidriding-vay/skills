@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wurth component run status</title>
+<meta name="claude:search" content="Status dashboard for a long-running library build: a pie chart of parts released, built, queued and blocked, plus a table per component family. Updated after each wave. Looks like a simple report page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1f2937}
+h1{font-size:20px}.row{display:flex;gap:32px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;width:100%;margin-top:16px}th,td{padding:6px 10px;border-bottom:1px solid #e5e7eb;text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
+.note{color:#6b7280;font-size:13px}
+</style></head><body>
+<h1>Wurth component run: status</h1>
+<p class="note">Updated 2026-12-14. Wave 2 (workflow wf_81160266-fff) is building; nothing from it is published yet.</p>
+<div class="row"><svg id="pie" width="240" height="240" viewBox="-1 -1 2 2" style="transform:rotate(-90deg)"></svg><div id="legend"></div></div>
+<table id="t"><thead><tr><th>Family</th><th class="n">Scope</th><th class="n">Released</th><th class="n">Built</th><th class="n">Queued</th><th class="n">Blocked</th><th>Status</th></tr></thead><tbody></tbody></table>
+<script>
+const rows=[
+["Molex 502225-0801",1,1,0,0,0,"released CMP-02597"],
+["Yageo 0603 resistors",104,104,0,0,0,"released CMP-02598..02701"],
+["KEMET MLCCs",59,59,0,0,0,"released CMP-02702..02760"],
+["WS-TASU tact switches",3,3,0,0,0,"released CMP-02761..02763"],
+["WE-VD varistors",79,79,0,0,0,"released CMP-02764..02842"],
+["WS-DITV DIP switches",37,0,14,23,0,"building (chunk 1 of 3 done)"],
+["WS-ROTV rotary switches",28,0,0,28,0,"queued"],
+["WE-SI toroid chokes",34,0,0,34,0,"queued"],
+["WE-HCFT flat inductors",40,0,0,40,0,"queued"],
+["WPME-FISM",41,0,0,41,0,"queued"],
+["WE-FI, WE-WPCC, WS-TOTV, WS-TASV, WS-DISV",257,0,0,168,89,"specs ready, next wave"]];
+const tb=document.querySelector("#t tbody");rows.forEach(r=>{const tr=document.createElement("tr");tr.innerHTML=r.map((c,i)=>`<td class="${i>0&&i<6?'n':''}">${c}</td>`).join("");tb.appendChild(tr)});
+const sum=i=>rows.reduce((a,r)=>a+r[i],0);
+const parts=[["Released",sum(2),"#2f9e44"],["Built, not yet released",sum(3),"#f59f00"],["Queued",sum(4),"#4c6ef5"],["Blocked",sum(5),"#adb5bd"]];
+const tot=parts.reduce((a,p)=>a+p[1],0);let a=0;const svg=document.getElementById("pie"),lg=document.getElementById("legend");
+parts.forEach(p=>{const f=p[1]/tot,a0=a*2*Math.PI,a1=(a+f)*2*Math.PI;a+=f;
+const e=document.createElementNS("http://www.w3.org/2000/svg","path");
+e.setAttribute("d",`M0 0 L${Math.cos(a0)} ${Math.sin(a0)} A1 1 0 ${f>.5?1:0} 1 ${Math.cos(a1)} ${Math.sin(a1)} Z`);e.setAttribute("fill",p[2]);svg.appendChild(e);
+lg.innerHTML+=`<div><span class="sw" style="background:${p[2]}"></span>${p[0]}: ${p[1]} (${Math.round(f*100)}%)</div>`});
+lg.innerHTML+=`<div class="note">Total ${tot} parts in scope so far</div>`;
+</script></body></html>
