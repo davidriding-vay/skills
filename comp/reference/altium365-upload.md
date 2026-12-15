@@ -178,3 +178,5 @@ Resistors BE30497E-DB9B-4372-9BD8-D8B836B18EBD; Capacitors 24C51BB7-57FA-4BFA-94
 - Limits: Comment (MPN), folder, component type and Description cannot be changed on a revision with these tools; say so. A search by `comment` returns only the latest revisions.
 - First use: ERJ-2RKF5362X, CMP-009-00308-3 to -4 (2026-12-15), confirmed working by the user.
 
+### Audit before skipping (user rule 2026-12-15)
+An existing component for the MPN is never skipped on trust, and never judged by its name alone (`<MPN>-1` / `RES0402-1` are not proof). Read BOTH linked models (symbol and footprint ids from `desComponentById`), compare each with the house standard, and record what was checked. Pass on both = skip and report the items checked. Fail on either = revise: publish the missing house symbol and/or footprint (a house symbol that exists under the same name as a non-house one goes in as `<MPN>-S2`), then `set_component_parameters` + `set_component_links` as above. Example: wave 3 skipped 434153017835 (CMP-00601) unaudited; that was wrong under this rule.
