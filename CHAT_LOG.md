@@ -74,3 +74,4 @@ Create a Nexar account, create an app with the authorization-code grant, redirec
 - 2026-12-08: mcp-workflow: 400-pad footprint recipe (compare a subset, add the rest with lib_add_footprint_pads), Samtec -footprint print URL, multi-part connector symbol recipe, Altium 365 component query paging past 2299.
 
 - 2026-12-09: APM6 re-released as CMP-01351 with a detailed 3D model; new rule: connectors need a vendor STEP or a detailed datasheet model, and pin/pad alignment is checked in 3D bottom view.
+- 2026-12-15: comp: NO DUPLICATE COMPONENTS. Look up the MPN in the workspace first; if it exists, revise that component (new revision via altium365_set_component_parameters + altium365_set_component_links on the eda-agent dev build), never release a second CMP number or a -S2 duplicate. Revising recipe in reference/altium365-upload.md.
