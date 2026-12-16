@@ -43,6 +43,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
 - **Drive Altium slowly and alone**: one worker at a time, `scripts/tools/pace.py` between calls, restart Altium only after a real crash, press crash dialogs and carry on (see `reference/mcp-workflow.md`, throttling and crash policy).
 - **Altium licence (user rule 2026-12-09, order set by the user):** when Altium shows "- Viewer" or "No License" in the title, or `app_create_document` fails with "OpenNewDocument returned Nil", or before any run that has to create or edit documents, open the License Management tab if it is not open, then take a licence in this order: 1) 7NCK-YVRG, 2) GFLK-JW5X if 7NCK-YVRG is already in use, 3) V96V-EWVW if that is in use too, 4) any other row with a free seat (the company may buy more). FIRST minimise the "EDA Agent MCP" window (it blocks clicks when on top; `reference/mcp-workflow.md`). Always click Refresh before AND after every Use License / Release click and screenshot to verify. NEVER release the seat: take one and keep it (user, 2026-12-13: all licences auto-release after 1 h of inactivity in the admin panel). Procedure and caveats: `reference/mcp-workflow.md`, Altium licence.
 - **Verify by reading back.** Colours, positions and font ids written with `obj_modify` must be queried back.
+- **M5/M6 DIMENSION LAYERS ARE ALWAYS A COMPONENT LAYER PAIR (user rule 2026-12-16, found on CMP-00601: M5 unpaired on the board).** Every PcbLib built or revised gets `lib_set_mech_layers` with M5 kind `Dimensions Top` (name "Top Dimensions") AND M6 kind `Dimensions Bottom` (name "Bottom Dimensions") in the SAME call, together with the other house pairs (M13/14, M19/20, M27/28, M33/34, M35/36, M37/38). Never the single kind "Dimensions". Before any footprint publish, save and close the PcbLib and run `python3 scripts/tools/check_mech_pairs.py <file.PcbLib>`; publish only on "ok". A FAIL blocks the publish until fixed.
 - **Be honest about unverified items** (values taken from a part-number code, assumed 3D standoff, etc.).
 
 ## Choose the route
@@ -79,6 +80,7 @@ manufacturer datasheet, and imports into Altium without hand fixing.
     cx/cy = IPC courtyard half-sizes, bl/bw = body length and width (see `fps_res.json`). Output is a list of
     `{name, cx, cy, tracks[{x1,y1,x2,y2,width,layer}], texts[{text,x,y,size,layer[,rotation]}]}` in mm, ready to paste
     into `lib_add_footprint_tracks` / `lib_add_footprint_text` (pass `units: "mm"`). It reproduces the house 0603.
+  - `check_mech_pairs.py <file.PcbLib> [...]` - checks a CLOSED PcbLib holds every house mechanical layer pair (M5/M6 Dimensions included); exit 1 and FAIL lines on a missing pair. Run before every footprint publish.
   - `set_pin_margin_y.py <file.SchLib>` - sets the pin designator vertical margin (Y of Margin X/Y) to 0 on every pin of a CLOSED SchLib (same-size patch of the PinVerticalMarginData stream).
   - `symp.py [out.json]` - EXAMPLE ONLY: pin-item list for one 48-pin STM32 (shape of `lib_add_pins` items: mil,
     length 200, pitch 100, x 0/1500, rotations 180/0, types io/input/output/power). It is not a generic generator and

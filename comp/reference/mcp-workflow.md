@@ -23,7 +23,7 @@ match `reference/house-standard.md`.
 ## New library files
 `app_create_document` kind `SCHLIB` / `PCBLIB`, `add_to_project: false` (keeps the project file clean).
 Delete the default `Component_1` / `PCBComponent_1` it ships with. Set the mechanical layer scheme
-once with `lib_set_mech_layers` (names, kinds, pairs; see the layer table in the standard).
+once with `lib_set_mech_layers` (names, kinds, pairs; see the layer table in the standard). M5/M6 is the pair `Dimensions Top` / `Dimensions Bottom` (never the single kind "Dimensions"); after the last save run `scripts/tools/check_mech_pairs.py` on the closed PcbLib and publish only on "ok".
 
 ## Footprint recipe (2-pin chip passives and other packages)
 1. `footprint_check_package` with the PackageSpec (family chip, qfp, soic, ...; dims as `[min, nom, max]`;
