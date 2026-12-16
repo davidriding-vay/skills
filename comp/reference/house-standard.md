@@ -61,7 +61,7 @@ Mechanical layer pairs (top/bottom). Names are "Top <purpose>" / "Bottom <purpos
 
 | Pair | Purpose | Kind |
 |---|---|---|
-| M5/M6 | Dimensions | Dimensions |
+| M5/M6 | Dimensions ("Top Dimensions" / "Bottom Dimensions") | Dimensions Top / Dimensions Bottom (a PAIR; the single kind "Dimensions" leaves M5 unpaired on the board, user report 2026-12-16 on CMP-00601) |
 | M9/M10 | Glue points | Glue Points |
 | M13/M14 | 3D body | 3D Body |
 | M15/M16 | Mechanical info | not set |
