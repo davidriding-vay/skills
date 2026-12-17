@@ -86,7 +86,7 @@ once with `lib_set_mech_layers` (names, kinds, pairs; see the layer table in the
 | Parallel calls | one Altium: keep writes to one library serial (each footprint tool switches the current footprint) |
 
 ## Finish
-Update the project's `HOUSE_STANDARD.md` progress log (what was built, values verified, open points), and
+Update the `HOUSE_STANDARD.md` progress log in the skills repo root (not Rearguard) (what was built, values verified, open points), and
 tell the user what was changed and what is still unverified. Do not commit scratch libraries or PDFs unless asked.
 
 ## Quirks learned 2026-11-24

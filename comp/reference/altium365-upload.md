@@ -33,7 +33,7 @@ Needs the eda-agent footprint fix (`desCreateFootprint` returns `footprintId`). 
    componentComment (= MPN), componentDescription, parameters [{name:"MPN"},{name:"DES"}], symbol {id}, footprints [{id}].
    Preview, then `confirm=true`.
 5. Verify: `altium365_get_component` (name `CMP-NNNNN-1`, only MPN and DES), and offer the Explorer check.
-6. Log in the project `HOUSE_STANDARD.md`: item names, folders, date. Report in two lines.
+6. Log in `HOUSE_STANDARD.md` in the root of the skills repo (never in the Rearguard project folder): item names, folders, date. Report in two lines.
 
 ## Choosing the component folder (best match, decide from the part, never ask unless truly ambiguous)
 Workspace paths under `Components/`; choose by the part's function (datasheet), most specific first:
