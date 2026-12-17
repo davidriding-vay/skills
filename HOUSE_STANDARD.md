@@ -643,7 +643,7 @@ Open: 304090040 (CMP-007-00006) not yet built. Component Descriptions keep the o
 
 ## 2026-12-17 Legacy revision run: inductor fixes, diode 304090040, ICs chunks 1-7
 
-- Inductor fixes after the adversarial datasheet review (12 revised): CSAB0630-100M -> CMP-006-00001-4 on IND7160-1, IHLP2525BDER4R7M01 -> CMP-006-00049-3 on IND6965H24-1, IHLP2525BDERR10M01 -> CMP-006-00061-3 on IND6965H24-1, DLM11SN900HZ2L -> CMP-006-00082-2 on CMC1210H05-1, 74406800056 -> CMP-006-00072-2 on IND8080H11-1, VLCF5028T-2R7N1R8-2 -> CMP-006-00017-8 on IND5350-1.
+- Inductor fixes after the adversarial datasheet review (12 revised; the first six of the list were published in an earlier run and are not shown, all 12 read back ok; plan-legindfix): CSAB0630-100M -> CMP-006-00001-4 on IND7160-1, IHLP2525BDER4R7M01 -> CMP-006-00049-3 on IND6965H24-1, IHLP2525BDERR10M01 -> CMP-006-00061-3 on IND6965H24-1, DLM11SN900HZ2L -> CMP-006-00082-2 on CMC1210H05-1, 74406800056 -> CMP-006-00072-2 on IND8080H11-1, VLCF5028T-2R7N1R8-2 -> CMP-006-00017-8 on IND5350-1.
 - Diode 304090040 -> CMP-007-00006-3 on LED3MM-2P28-1. OPEN: the published LED3MM-2P28 footprint (shared with 304090041) has its pads offset by -1270 mm (lib_save_footprint_library current-footprint offset bug); rebuild and revise it.
 - ICs chunks 1-7: 53 revised (workflow legacy-ic-build run wf_74296940-3c5, publish from main session). Each read back with MPN + DES only, one symbol, one footprint:
 
