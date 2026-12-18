@@ -739,3 +739,6 @@ Folders: Amplifiers, Audio, Crystals & Oscillators, Fuses, Optoelectronics, Powe
 
 ## IC symbol body geometry change (2026-12-18, user rule)
 IC symbol body is now 1000 mil wide (was 1500) and its top edge is 200 mil above the topmost pin (was 300); bottom stays 200 mil below the lowest pin; all other definitions unchanged. Updated SKILL.md, reference/house-standard.md and reference/readme-textbox.txt (repo and installed copy). Existing IC symbols (built before this date) keep the old geometry until revised.
+
+## IC symbol body size rule refined (2026-12-18, user rule)
+The 1000 mil wide / 200 mil top margin applies only when the longest pin name has 6 characters or fewer. With a longest pin name of more than 6 characters the body is 1500 mil wide (top edge 300 mil above the top pin, as before). All other definitions unchanged. A 6-character name counts as short (wording was 'under 6' / 'over 6'). TLE7258SJXUMA1 (CMP-00679-2) was drawn with the 1000 mil geometry; its longest pin name is 3 characters, so it complies.
