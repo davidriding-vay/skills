@@ -725,3 +725,14 @@ Open: 304090040 (CMP-007-00006) not yet built. Component Descriptions keep the o
 - BLOCKED, waiting for a decision: nRF9161-LACAA0 (pads 104-127 are numbered only in Nordic's DK layout, so the symbol pin-table check refuses them; footprint LGA159-16X10.5 is built and centred) and PHYTEC-PCL-077 (only a one-page footprint drawing, no pin table; 124 round-ended edge pads).
 - User exclusions for the remaining folders (2026-12-17): Relays, Miscellaneous, Batteries and Connectors are not touched.
 - Remaining folders scoped: 166 old components. Obsoleted without agents: 3 duplicates of house parts (SRF4532-510Y CMP-012-00000-2, MMBT3906LT1G CMP-013-00003-3, MMBT3904LT1G CMP-013-00007-3), 7 without a manufacturer part number (CMP-00025-00004-1, CMP-013-00038-2, -00039-2, -00040-2, -00042-2, -00043-2, CMP-011-00018-2) and 4 old-vs-old duplicates (CMP-013-00034-4, CMP-013-00008-3, CMP-204-000000-1, CMP-013-00047-2). 155 go to research (workflow legacy-revise-batch-v2, research only, scratch/ds-legacy-rest).
+
+## Legacy revision run: remaining folders (2026-12-17/18)
+
+Folders: Amplifiers, Audio, Crystals & Oscillators, Fuses, Optoelectronics, Power Supplies, Radio & RF, Switches, Transformers, Transistors (Relays, Miscellaneous, Batteries, Connectors excluded by the user).
+
+- 155 old components researched (one datasheet agent each), harmonised into 105 shared footprint groups (49 duplicate builds avoided), built serially in 31 chunks (workflow legacy-rest-build), verified offline per chunk.
+- 133 passed the first verify; 21 were rejected and 17 repaired (7 symbol files overwritten by a verify agent re-extracted, ABM8 / CX2016 / 0467002.NR / 2450AT07A0100 / 218-4LPSTR / FDN340P footprints corrected, PN2907ABU and ABM3B x3 relinked to existing TO-92-1 / XTAL5032-4P-B).
+- Published and revised: 153 components. Symbols of LFD182G45DCJD247, EG1218, SUP53P06-20 and MMBT3906 got an -H suffix because the old symbol names clash with Altium 365 item names.
+- Published as restyle, NOT datasheet-verified: 7M-32.000MEEQ-T, CTX02-14659 (datasheets unobtainable), RV2C010UNT2L (datasheet gives no land pattern; 0.05 mm pad gap may fail fab rules), JR0603X26E, ZVP3306A.
+- Open: 5032/2P (datasheet pad gap 3.8 mm looks wrong, not built), DT06-08SA-EP08 (harness connector, excluded), nRF9161-LACAA0 and PHYTEC-PCL-077 (blocked, user decision pending), 2450AT07A0100 3D pin-1 dot not at pin 1, house-vs-house duplicates to obsolete, M5/M6 retro pass on the 946 house components.
+- New tool: scripts/tools/fix_footprint_offset.py (detects and repairs the -1270 mm origin shift of saved PcbLibs); every build agent ran it.
