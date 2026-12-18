@@ -736,3 +736,6 @@ Folders: Amplifiers, Audio, Crystals & Oscillators, Fuses, Optoelectronics, Powe
 - Published as restyle, NOT datasheet-verified: 7M-32.000MEEQ-T, CTX02-14659 (datasheets unobtainable), RV2C010UNT2L (datasheet gives no land pattern; 0.05 mm pad gap may fail fab rules), JR0603X26E, ZVP3306A.
 - Open: 5032/2P (datasheet pad gap 3.8 mm looks wrong, not built), DT06-08SA-EP08 (harness connector, excluded), nRF9161-LACAA0 and PHYTEC-PCL-077 (blocked, user decision pending), 2450AT07A0100 3D pin-1 dot not at pin 1, house-vs-house duplicates to obsolete, M5/M6 retro pass on the 946 house components.
 - New tool: scripts/tools/fix_footprint_offset.py (detects and repairs the -1270 mm origin shift of saved PcbLibs); every build agent ran it.
+
+## IC symbol body geometry change (2026-12-18, user rule)
+IC symbol body is now 1000 mil wide (was 1500) and its top edge is 200 mil above the topmost pin (was 300); bottom stays 200 mil below the lowest pin; all other definitions unchanged. Updated SKILL.md, reference/house-standard.md and reference/readme-textbox.txt (repo and installed copy). Existing IC symbols (built before this date) keep the old geometry until revised.
