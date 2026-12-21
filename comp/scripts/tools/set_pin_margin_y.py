@@ -3,6 +3,7 @@
 # Same-size patch: the text '=393701' becomes '=000000', the recompressed blob is padded to the old length.
 import struct
 import sys
+import re
 import zlib
 
 import olefile
@@ -41,7 +42,8 @@ def main(path):
         while i < len(d):
             ln = struct.unpack("<I", d[i:i + 4])[0] & 0xFFFFFF
             rec = bytes(d[i + 4:i + 4 + ln])
-            j = rec.index(b"\x78\x9c")
+            m = re.search(b"\x78[\x9c\xda]", rec)  # Altium writes 78 9c or 78 da
+            j = m.start()
             blob = rec[j:]
             new, did = patch_blob(blob)
             if did:
