@@ -38,6 +38,7 @@ PIN LENGTH BY PIN COUNT (user rule 2026-12-08: "all pins are 100mil for 2 pin co
 - Multi-part: Part A = signals (GPIO, logic, SWD, RF), Part B = power (VDD/VSS). Pins grouped by function, not package order, with empty rows between groups (the tools' guidance puts pins on the left and right only).
 - Pin 1 top-left with counter-clockwise numbering is how the LQFP48 footprint was built; apply it to ICs unless the datasheet land drawing says otherwise.
 - Left pin: Location x=0, rotation 180. Right pin: Location x=body width, rotation 0. Pin Location is where the pin meets the body.
+- PIN NUMBER FONT AND ORIENTATION (user rule 2026-12-21): pin designators use Arial Bold 6 (custom font, `Designator_FontMode` 1 with the library's Arial Bold 6 id) at a 50 mil margin and are always horizontal, readable left to right (`RotationAnchor`/`RotationRelative` 0). The library default font (Times New Roman 10, id 1) on a pin number is a defect; MU00525-32.768K (CMP-00607-1) had it and was revised to CMP-00607-2.
 - Designator: Arial Bold 8 (font id 4), `#344062`, near the body top-left. MPN and DES parameters below the body.
 
 ## All other symbols (R, C, L, diodes, transistors, connectors, ...) - 100 mil pins for 2-pin parts, 200 mil for 3+ pins, NOT the chip rules

@@ -742,3 +742,6 @@ IC symbol body is now 1000 mil wide (was 1500) and its top edge is 200 mil above
 
 ## IC symbol body size rule refined (2026-12-18, user rule)
 The 1000 mil wide / 200 mil top margin applies only when the longest pin name has 6 characters or fewer. With a longest pin name of more than 6 characters the body is 1500 mil wide (top edge 300 mil above the top pin, as before). All other definitions unchanged. A 6-character name counts as short (wording was 'under 6' / 'over 6'). TLE7258SJXUMA1 (CMP-00679-2) was drawn with the 1000 mil geometry; its longest pin name is 3 characters, so it complies.
+
+## Pin number font and orientation (2026-12-21, user rule)
+Pin designators use Arial Bold 6 (library custom font, FontMode 1) at 50 mil margin and are horizontal, readable left to right. Found on MU00525-32.768K (library default Times New Roman 10); revised as CMP-00607-2 with symbol MU00525-32.768K-S3. Other crystals are being audited for the same fault. SKILL.md and reference/house-standard.md updated in the repo and the installed copy.
