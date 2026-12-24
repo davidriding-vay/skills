@@ -745,3 +745,13 @@ The 1000 mil wide / 200 mil top margin applies only when the longest pin name ha
 
 ## Pin number font and orientation (2026-12-21, user rule)
 Pin designators use Arial Bold 6 (library custom font, FontMode 1) at 50 mil margin and are horizontal, readable left to right. Found on MU00525-32.768K (library default Times New Roman 10); revised as CMP-00607-2 with symbol MU00525-32.768K-S3. Other crystals are being audited for the same fault. SKILL.md and reference/house-standard.md updated in the repo and the installed copy.
+
+## 2026-12-24 SRV05-4HTG (CMP-00595-1) and FTSH-105-01-LM-DV-K (CMP-00603-3)
+- SRV05-4HTG: symbol revised to SRV05-4HTG-2 (IC geometry: body 1000 mil, pins 200 mil, 200 mil top/bottom margins, Arial Bold 6; pins 1 IO1, 2 GND, 3 IO2, 4 IO3, 5 VCC, 6 IO4; Littelfuse SRV05 Series datasheet rev 2013-12-20 p.1, from a mirror).
+- SRV05-4HTG footprint SOT26-2 kept (house package, IPC lands +-1.2 mm, 0.80 x 0.55; datasheet p.4 recommends +-1.295 mm, 0.99 x 0.69).
+- Search results report SRV05-4HTG as obsolete (successor SRV05-4HTG-D); not confirmed on the maker's page.
+- FTSH-105-01-LM-DV-K: footprint 3D model rebuilt (footprint revision -3) from the Samtec photo; wall sizes and notch position are estimates. Symbol left as the user corrected it.
+
+## 2026-12-24 Footprints showing "Item not found"
+- Cause: the M5/M6 bulk update and two single updates uploaded revisions as `<item>-<n>.PcbLib`. Altium desktop cannot resolve these (CMP-00595 ECO failed; preview "Item not found").
+- Fix: re-uploaded the same content as `<item>.PcbLib` and moved components to the new revision. SOT26 and FTSH-105-XX-X-DV-K first, then 354 more (scratch/fixnames). Symbols checked: none affected. PCC-000003 and PCC-019-00000 download as 404 and were not checked.
