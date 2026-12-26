@@ -16,13 +16,13 @@ Ask Claude Code, for example:
 
 1. Reads the manufacturer datasheet (PDF) and cites page numbers; pin tables and package drawings are never taken from memory.
 2. Builds the footprint (pads, house mechanical layers M5-M38, courtyard, designator) and a detailed 3D STEP model with CadQuery.
-3. Builds the symbol (house colours, fonts, 100 mil pins on 2-pin parts and 200 mil on parts with 3 or more pins, parameters `MPN` and `DES`, component Comment = MPN, which fills the Name field in Altium 365).
+3. Builds the symbol (house colours and fonts; 100 mil pins on 2-pin parts, 200 mil on 3 or more; IC bodies 1000 mil wide, or 1500 mil when the longest pin name has more than 6 characters; connectors with all pins on the right; pin numbers horizontal; parameters `MPN` and `DES`; component Comment = MPN).
 4. Checks pins against the datasheet table, pads against the drawing, symbol against footprint.
 5. Builds in a throwaway pair of scratch libraries (`scratch/`), never in a project library. The Altium 365 workspace is the source of truth: existing parts are read from it and finished parts go back to it.
-6. Optionally uploads the part to Altium 365 through Nexar, as the next free `CMP-NNNNN` in the best-matching `Components/...` folder.
-7. Logs what was built and what is still unverified in the project's `HOUSE_STANDARD.md`.
+6. Uploads to Altium 365 through Nexar. A part number already in the workspace gets a new revision of that component; a new one is released as the next free `CMP-NNNNN`.
+7. Logs what was built and what is still unverified in `HOUSE_STANDARD.md` in the root of this repo.
 
-Built-in safeguards: the tool checks (pin table, footprint vs drawing) are never bypassed by the agent, only the user can switch them off in the eda-agent Config tab; every write is read back; assumptions are listed in the report.
+Safeguards: every write is read back, assumptions are listed in the report, and tool checks are only switched off under the conditions written in `SKILL.md`.
 
 ### Layout
 
@@ -33,11 +33,10 @@ Built-in safeguards: the tool checks (pin table, footprint vs drawing) are never
 | `comp/reference/mcp-workflow.md` | Tool recipes, order of operations, gotchas and faults |
 | `comp/reference/altium365-upload.md` | Automatic upload to Altium 365 through Nexar, folder choice table, pitfalls |
 | `comp/reference/readme-textbox.txt` | Text for the project-template README text frame (setup, standard, Nexar) |
-| `comp/scripts/tools/` | Helpers: `extract.py` (PDF to text), `fp_house.py` (house layers for chip footprints), `symp.py` (example) |
-| `comp/scripts/models3d/` | `build_specs.py` rebuilds the `lib_create_3d_model` parameter sets for every footprint built so far (SMD packages, QFP/QFN, inductors, TO-220AB, electrolytic can, test point, banana jack, chips); `specs/*.json` are its output. Reconstructed from the build session, so they match what was built |
-| `comp/scripts/workflows/` | The two Claude Code workflow scripts used for the bulk jobs: `redo-3d-models.js` (agents read datasheets and return the 3D parameters) and `check-pad-positions.js` (agents compare library pads with datasheet land patterns). Read-only fan-outs; the Altium writes stay in the main session |
-| `comp/scripts/patches/eda-agent-publish-footprint-fix.patch` | Local fix for eda-agent: `desCreateFootprint` returns `footprintId`, not `id`. Apply with `git apply` in the eda-agent clone until the upstream fix is released |
-| `comp/scripts/import/`, `comp/reference/ascii-format.md` | Retired Import.pas route, kept for history only |
+| `comp/scripts/tools/` | Helpers: `extract.py` (PDF to text), `fp_house.py` (chip footprint layers), `check_mech_pairs.py` and `fix_footprint_offset.py` (run before publishing a footprint), `set_pin_margin_y.py` (after saving a symbol), `a365_revise.py`, `a365_lifecycle.py`, `pace.py`, `restart_altium.sh`, `symp.py` (example) |
+| `comp/reference/status-page-template.html` | Status page (pie chart and table) for long runs |
+| `HOUSE_STANDARD.md` | Build log: what was built, verified values with sources, open points |
+| `comp/reference/ascii-format.md` | Retired Import.pas route, kept for history only |
 
 ### Install
 
@@ -47,9 +46,10 @@ Copy the `comp` folder to `~/.claude/skills/comp` (Windows: `%USERPROFILE%\.clau
 
 - Altium Designer with the eda-agent MCP server connected (`/mcp` shows "altium"), see the eda-agent README. Windows; Claude Code may run in Windows or WSL.
 - Python 3 with PyMuPDF (`pip install pymupdf`) for the helper scripts.
-- CadQuery in the eda-agent environment (`pip install -e ".[models3d]"`) for the 3D models.
+- CadQuery in the eda-agent environment (`models3d` extra) for the 3D models.
+- To revise existing components (parameters, symbol and footprint links, life cycle): the `dev` branch of the [eda-agent fork](https://github.com/davidriding-vay/eda-agent).
 - For bulk jobs (all 3D models, pad audits) the Claude Code Workflow tool; single parts do not need it.
-- Optional, for the Altium 365 upload: a Nexar account and app (below). The upload relies on the footprint fix reported upstream for `altium365_publish_library_file`; until it is released, apply `comp/scripts/patches/eda-agent-publish-footprint-fix.patch` in the eda-agent clone (`git apply`).
+- For the Altium 365 upload: a Nexar account and app (below).
 
 ### Altium 365 upload: one-time setup (per person)
 
@@ -73,11 +73,12 @@ Alternative to Nexar: a workspace API token (Admin, Developer) in `EDA_AGENT_ALT
 
 ### Altium 365 upload: how it behaves
 
-- Checks the workspace for an existing component first; if found it stops and asks.
+- Looks up the part number first: an existing component is revised, never duplicated.
 - Symbol goes to `Components/Models/Symbols`, footprint to `Components/Models/Footprints`, component to the best-matching `Components/...` folder (Transistors, Diodes, Capacitors, Resistors, Inductors, Connectors, Miscellaneous, IC subfolders).
 - Parameters are only `MPN` and `DES`; the component Name (release `componentComment`) is the MPN. The Name of a symbol is its Comment: set it to the MPN before uploading, neither can be edited afterwards through the API tools.
-- Previews first and sends only after the user confirms. One part per upload file (`scratch/upload/`). No component templates.
-- Nothing can be deleted or renamed through the tools: check the part before approving. Footprints are named after the package only (`SOT23`, `RES1206`) and shared between parts.
+- Publishes and releases from the main session only, never from sub-agents.
+- Nothing can be deleted through the tools: check the part before it is released. Footprints are named after the package only (`SOT26`, `RES1206`) and shared between parts.
+- An uploaded footprint or symbol file must be named exactly after its item (`SOT26.PcbLib`, never `SOT26-1.PcbLib`), or Altium shows "Item not found".
 - Nexar terms: data the API returns may not be kept more than 24 hours. Large replies are saved in the Claude Code session's tool-results folder; delete them.
 
 ### Troubleshooting
@@ -88,19 +89,18 @@ Alternative to Nexar: a workspace API token (Admin, Developer) in `EDA_AGENT_ALT
 | Variable prints nothing | Placeholders typed instead of values, or an old terminal; repeat step 3 and open a new one (WSL: step 4) |
 | "No response ... polling loop" from an Altium tool | Dismiss any open Altium dialog, then ask the agent to run `app_recover_script` |
 | Two Altium instances running | Screenshots and some tools refuse; close one |
-| Footprint upload fails with a missing id | The eda-agent footprint patch is not applied |
-| A pin-table or drawing check blocks the build | Read what differs; only the user may switch the check off (eda-agent Config tab) |
+| Footprint shows "Item not found", ECO reports pins not matched | The revision was uploaded with a suffixed file name; see `altium365-upload.md` |
+| A pin-table or drawing check blocks the build | Read what differs; `SKILL.md` says which checks the agent may switch off, and it restores them afterwards |
 
 ### Sources of truth
 
 | What | Where |
 |---|---|
 | Parts: symbols, footprints (with 3D models), components | The Altium 365 workspace |
-| The skill, scripts, this README and the house-style files (`house-standard.md`, `readme-textbox.txt`) | This git repo |
-| A design's own log and README text box (`HOUSE_STANDARD.md`, `README_TEXTBOX.txt`, `skills.zip`) | The project template, updated by hand from this repo when needed |
+| The skill, scripts, this README, the build log and the house-style files | This git repo |
 
-Edit the rules here first, then update the installed copy (`~/.claude/skills/comp`) and, when needed, the project template.
+Edit the rules here first, then update the installed copy (`~/.claude/skills/comp`).
 
 ### Keeping it current
 
-When the standard changes, update `house-standard.md`, the project `HOUSE_STANDARD.md` and `readme-textbox.txt` together, then commit here.
+When the standard changes, update `house-standard.md`, `HOUSE_STANDARD.md` and `readme-textbox.txt` together, copy the textbox to `README_TEXTBOX.txt`, then commit here.
